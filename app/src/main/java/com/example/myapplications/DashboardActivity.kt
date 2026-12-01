@@ -1,8 +1,8 @@
 package com.example.myapplications
 
-import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 
 class DashboardActivity : AppCompatActivity() {
@@ -20,11 +20,7 @@ class DashboardActivity : AppCompatActivity() {
 
     private fun setupUserRow(rowId: Int, userName: String, itemName: String) {
         findViewById<View>(rowId).setOnClickListener {
-            val intent = Intent(this, MessengerActivity::class.java).apply {
-                putExtra("USER_NAME", userName)
-                putExtra("ITEM_NAME", itemName)
-            }
-            startActivity(intent)
+            Toast.makeText(this, "Clicked Item for $userName: $itemName", Toast.LENGTH_SHORT).show()
         }
     }
 }
